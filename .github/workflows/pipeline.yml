@@ -79,13 +79,23 @@ jobs:
         if: ${{ always() }}
 
   publish:
-    if: ${{ success() && (vars.PUBLISH == 'true' || vars.PUBLISH == 'auto' && github.ref_name == 'master') }}
+    if: >-
+      ${{
+        success() && !github.event.repository.fork &&
+        (vars.PUBLISH == 'true' || vars.PUBLISH == 'auto' && github.ref_name == 'master') &&
+        (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+      }}
     needs:
       - validate
       - validate-big-endian
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6
@@ -106,5 +116,13 @@ jobs:
       - name: Pack
         run: dotnet pack ./NetworkingPrimitivesCore/NetworkingPrimitivesCore.csproj -c Release --no-build -p:Version=${{ steps.package_version.outputs.version }}
 
+      - name: NuGet Login (OIDC)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
       - name: Push
-        run: dotnet nuget push **/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }} --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "**/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate

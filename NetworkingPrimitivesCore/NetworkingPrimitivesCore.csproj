@@ -2,7 +2,7 @@
   <PropertyGroup>
     <IsAotCompatible>true</IsAotCompatible>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <PackageVersion>$(Version)</PackageVersion>
     <Authors>Vasyl Novikov</Authors>
     <Description>Networking primitives like NetInt, IPv4/IPv6 address/network, MAC address</Description>

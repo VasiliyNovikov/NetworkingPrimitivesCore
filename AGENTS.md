@@ -83,9 +83,9 @@ No custom exception types. The library uses standard .NET exceptions: `FormatExc
 - **Platform**: Linux s390x under QEMU, testing `net10.0` and `net11.0` in separate matching Red Hat SDK containers
 
 ### Job: `publish` (depends on `validate` and `validate-big-endian`)
-- **Condition**: `vars.PUBLISH == 'true'` or `vars.PUBLISH == 'auto' && github.ref_name == 'master'`
+- **Condition**: `vars.PUBLISH == 'auto'` publishes pushes to `master`. `vars.PUBLISH == 'true'` also publishes betas for same-repository pull requests targeting `master`. Forks never publish.
 - **Runs on**: `ubuntu-latest`
-- **Steps**: checkout → setup .NET → `dotnet build -c Release` → compute version via `.github/workflows/PackageVersion.cs` (C# script: reads base version from csproj, queries NuGet API, auto-increments patch, appends `beta-{runId}` for non-master) → `dotnet pack` → `dotnet nuget push` to nuget.org (`NUGET_API_KEY` secret, `--skip-duplicate`)
+- **Steps**: checkout → setup .NET → `dotnet build -c Release` → compute version via `.github/workflows/PackageVersion.cs` (C# script: reads base version from csproj, queries NuGet API, auto-increments patch, appends `beta-{runId}` for non-master) → `dotnet pack` → `NuGet/login@v1` (GitHub OIDC with `vars.NUGET_USER`) → `dotnet nuget push` to nuget.org with the short-lived key (`--skip-duplicate`)
 
 ## Code Conventions
 
