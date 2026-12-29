@@ -46,6 +46,8 @@ public interface IIPNetwork<T, TAddress> : IIPNetworkBase<T, TAddress>
     where TAddress : unmanaged, IIPAddress<TAddress>
 {
     static abstract byte Version { get; }
+    static abstract T LinkLocal { get; }
+    static abstract T Multicast { get; }
 }
 
 public interface IIPNetwork<T, TAddress, TUInt> : IIPNetwork<T, TAddress>

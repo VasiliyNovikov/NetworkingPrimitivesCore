@@ -32,6 +32,8 @@ public readonly struct IPv6Network : IIPNetwork<IPv6Network, NetAddress, UInt128
     }
 
     public static IPv6Network IPv4MappedToIPv6 { get; } = new((NetAddress)new UInt128(0UL, 0x00_00_FF_FF_00_00_00_00UL), 96);
+    public static IPv6Network LinkLocal { get; } = new((NetAddress)new UInt128(0xFE_80_00_00_00_00_00_00UL, 0UL), 10);
+    public static IPv6Network Multicast { get; } = new((NetAddress)new UInt128(0xFF_00_00_00_00_00_00_00UL, 0UL), 8);
 
     private readonly IPNetworkImplementation _implementation;
 

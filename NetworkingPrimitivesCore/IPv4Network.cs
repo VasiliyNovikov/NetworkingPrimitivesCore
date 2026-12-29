@@ -32,6 +32,8 @@ public readonly struct IPv4Network : IIPNetwork<IPv4Network, NetAddress, uint>, 
     }
 
     public static IPv4Network Loopback { get; } = new((NetAddress)0x7F_00_00_00u, 8);
+    public static IPv4Network LinkLocal { get; } = new((NetAddress)0xA9_FE_00_00u, 16);
+    public static IPv4Network Multicast { get; } = new((NetAddress)0xE0_00_00_00u, 4);
 
     private readonly IPNetworkImplementation _implementation;
 

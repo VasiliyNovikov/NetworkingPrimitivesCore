@@ -20,6 +20,13 @@ public class IPAnyAddressTests
     [DataRow("::ffff:127.0.0.1", false)]
     public void IPAnyAddress_IsLoopback_Test(string address, bool expected) => Assert.AreEqual(expected, IPAnyAddress.Parse(address).IsLoopback);
 
+    [TestMethod]
+    [DataRow("224.0.0.1", true)]
+    [DataRow("255.255.255.255", false)]
+    [DataRow("ff02::1", true)]
+    [DataRow("::ffff:224.0.0.1", false)]
+    public void IPAnyAddress_IsMulticast_Test(string address, bool expected) => Assert.AreEqual(expected, IPAnyAddress.Parse(address).IsMulticast);
+
     private static object[][] Test_IPAddresses() =>
     [
         ["127.0.0.1"],
