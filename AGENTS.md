@@ -8,7 +8,7 @@
 dotnet build
 dotnet test --no-build
 dotnet test --no-build --filter "FullyQualifiedName~TestMethodName"             # single test
-dotnet run -c Release -f net10.0 --project NetworkingPrimitivesCore.Benchmarks  # benchmarks
+dotnet run -c Release -f net11.0 --project NetworkingPrimitivesCore.Benchmarks  # benchmarks
 ```
 
 ## Architecture
@@ -19,7 +19,7 @@ NetworkingPrimitivesCore is a high-performance, zero-allocation .NET library pro
 
 ### Target Frameworks
 
-- **Frameworks**: `net10.0`, `net9.0`, `net8.0`
+- **Frameworks**: `net11.0`, `net10.0`
 - **Language version**: `preview` (uses C# 14 features: extension blocks, `InlineArray`, primary constructors on ref structs, collection expressions)
 - **Nullable reference types**: enabled
 - **AOT compatible**: `IsAotCompatible = true` on the library project
@@ -76,10 +76,13 @@ No custom exception types. The library uses standard .NET exceptions: `FormatExc
 
 ### Job: `validate` (matrix)
 - **OS matrix**: `ubuntu-latest`, `ubuntu-24.04-arm`, `windows-latest`, `macos-latest`
-- **SDKs**: 8.0.x, 9.0.x, 10.0.x
+- **SDKs**: 10.0.x, 11.0.x
 - **Steps**: checkout → setup .NET → `dotnet build` → `dotnet test --no-build --logger trx` → upload test results artifact
 
-### Job: `publish` (depends on `validate`)
+### Job: `validate-big-endian`
+- **Platform**: Linux s390x under QEMU, testing `net10.0` and `net11.0` in separate matching Red Hat SDK containers
+
+### Job: `publish` (depends on `validate` and `validate-big-endian`)
 - **Condition**: `vars.PUBLISH == 'true'` or `vars.PUBLISH == 'auto' && github.ref_name == 'master'`
 - **Runs on**: `ubuntu-latest`
 - **Steps**: checkout → setup .NET → `dotnet build -c Release` → compute version via `.github/workflows/PackageVersion.cs` (C# script: reads base version from csproj, queries NuGet API, auto-increments patch, appends `beta-{runId}` for non-master) → `dotnet pack` → `dotnet nuget push` to nuget.org (`NUGET_API_KEY` secret, `--skip-duplicate`)

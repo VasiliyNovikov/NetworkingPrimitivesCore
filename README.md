@@ -1,6 +1,8 @@
 # NetworkingPrimitivesCore
 Networking primitives like NetInt, IPv4/IPv6 address/network, MAC address
 
+Targets .NET 10 and .NET 11.
+
 [![NetworkingPrimitivesCore release](https://img.shields.io/nuget/v/NetworkingPrimitivesCore)](https://www.nuget.org/packages/NetworkingPrimitivesCore/)
 [![NetworkingPrimitivesCore download count](https://img.shields.io/nuget/dt/NetworkingPrimitivesCore)](https://www.nuget.org/packages/NetworkingPrimitivesCore/)
 
