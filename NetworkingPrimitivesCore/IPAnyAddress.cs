@@ -76,6 +76,12 @@ public readonly struct IPAnyAddress
         get => _isV6 ? _ipv6Address.IsLoopback : _ipv4Address.IsLoopback;
     }
 
+    public bool IsMulticast
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _isV6 ? _ipv6Address.IsMulticast : _ipv4Address.IsMulticast;
+    }
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IPAnyAddress(ReadOnlySpan<byte> addressBytes)
     {

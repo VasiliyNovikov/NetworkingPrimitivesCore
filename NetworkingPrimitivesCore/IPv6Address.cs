@@ -61,7 +61,7 @@ public readonly struct IPv6Address : IIPAddress<IPv6Address, UInt128>, IIPVersio
     public bool IsLinkLocal
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Bytes[0] == 0xFE && Bytes[1] == 0x80;
+        get => IPv6Network.LinkLocal.Contains(this);
     }
 
     public bool IsLoopback
@@ -73,7 +73,7 @@ public readonly struct IPv6Address : IIPAddress<IPv6Address, UInt128>, IIPVersio
     public bool IsMulticast
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Bytes[0] == 0xFF;
+        get => IPv6Network.Multicast.Contains(this);
     }
 
     public bool IsIPv4MappedToIPv6

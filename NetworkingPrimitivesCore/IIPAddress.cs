@@ -8,6 +8,7 @@ public interface IIPAddressBase<T> : INetAddressBase<T>
 {
     bool IsLinkLocal { get; }
     bool IsLoopback { get; }
+    bool IsMulticast { get; }
 
     public static abstract explicit operator IPAddress(T address);
     public static abstract implicit operator T(IPAddress address);

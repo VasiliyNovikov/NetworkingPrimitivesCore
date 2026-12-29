@@ -61,13 +61,19 @@ public readonly struct IPv4Address : IIPAddress<IPv4Address, uint>, IIPVersioned
     public bool IsLinkLocal
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Bytes[0] == 169 && Bytes[1] == 254;
+        get => IPv4Network.LinkLocal.Contains(this);
     }
 
     public bool IsLoopback
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get => Bytes[0] == 127;
+    }
+
+    public bool IsMulticast
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => IPv4Network.Multicast.Contains(this);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
