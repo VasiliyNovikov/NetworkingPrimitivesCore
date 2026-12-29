@@ -75,7 +75,7 @@ No custom exception types. The library uses standard .NET exceptions: `FormatExc
 **Triggers**: push to `master`, pull requests to `master`
 
 ### Job: `validate` (matrix)
-- **OS matrix**: `ubuntu-latest`, `ubuntu-24.04-arm`, `windows-latest`, `macos-latest`
+- **OS matrix**: `ubuntu-latest`, `ubuntu-24.04-arm`, `windows-latest`, `macos-latest` (unless the `ENABLE_MACOS` Actions variable is set to `false`)
 - **SDKs**: 10.0.x, 11.0.x
 - **Steps**: checkout → setup .NET → `dotnet build` → `dotnet test --no-build --logger trx` → upload test results artifact
 
